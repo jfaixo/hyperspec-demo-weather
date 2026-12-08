@@ -1,0 +1,20 @@
+{
+  "name": "hyperspec-demo-weather",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --filter @hyperspec-demo/weather-app dev",
+    "build": "pnpm --filter @hyperspec-demo/weather-app build",
+    "test:unit": "pnpm --recursive --if-present test:unit",
+    "test:e2e": "pnpm --filter @hyperspec-demo/end-to-end-tests test:e2e",
+    "test:coverage": "node --experimental-strip-types packages/weather-app/scripts/quality.ts coverage",
+    "test:mutation": "node --experimental-strip-types packages/weather-app/scripts/quality.ts mutation",
+    "test:report": "node --experimental-strip-types packages/weather-app/scripts/quality.ts report"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/typescript-checker": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "typescript": "5.9.3"
+  }
+}

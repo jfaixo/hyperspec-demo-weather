@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Weather Domain
@@ -38,5 +38,5 @@ Each planned target is a separate dedicated test function in the linked future f
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-weather-domain-1` | Every listed code yields its table label in both supported languages. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — planned |
-| `aac-weather-domain-2` | Missing, non-integer and unlisted codes yield the localized unknown state. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — planned |
+| `aac-weather-domain-1` | Every listed code yields its table label in both supported languages. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — implemented |
+| `aac-weather-domain-2` | Missing, non-integer and unlisted codes yield the localized unknown state. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — implemented |

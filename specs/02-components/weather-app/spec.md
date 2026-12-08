@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Weather App
@@ -53,27 +53,27 @@ Each planned target is a separate dedicated test function in the linked future f
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-weather-app-1` | The initial page has empty weather, editable manual inputs, a location action, English selected and Celsius selected, without automatic lookup or permission request. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-2` | A valid manual lookup resolves trimmed city and country and shows the returned place, temperature and localized weather state. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-3` | Empty country, short or empty city, or commas show input error without a lookup and permit correction. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-4` | A not-found location displays a localized error and preserves editable inputs. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-5` | Ambiguous location displays a localized refinement error without a weather request or silently selected candidate. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-6` | An explicit location action with granted coordinates requests weather and labels the result as the current location. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-7` | Denied geolocation displays a localized denial and permits a successful manual lookup. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-8` | Unsupported, unavailable or timed-out geolocation displays a localized error and leaves manual lookup usable. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-9` | Lookup displays loading, and a network, route or provider failure displays localized retryable feedback without a stale result. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-10` | An older lookup completing after a newer lookup cannot change the newer result, loading state or error. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-11` | Changing units updates a displayed value from unrounded Celsius to one decimal Fahrenheit and back without another weather request, and applies to subsequent results. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-12` | Switching language updates visible controls, feedback and weather state immediately and uses the selected language for later location searches. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-13` | Reload resets unit and language preferences to Celsius and English. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-14` | A missing or unknown weather code displays the localized unknown state alongside a valid temperature. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
-| `aac-weather-app-15` | At narrow and desktop widths the top-right unit selector and other labeled controls remain keyboard-operable without horizontal scrolling, with feedback announced. | [Weather UI browser tests](../../../packages/end-to-end-tests/tests/weather-ui.spec.ts) — planned |
-| `aac-weather-api-1` | Valid city, country name or ISO code and language return the single resolved location and send the documented geocoding parameters with the resolved country code. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-2` | An empty geocoding result returns 404 `location_not_found`. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-3` | Two geocoding results return 409 `ambiguous_location`, with no chosen location. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-4` | Invalid, unknown-country, missing, repeated or unsupported location parameters return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-5` | Valid boundary and interior coordinates return finite Celsius temperature and weather code from the documented current-weather request. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-6` | Missing, repeated, non-finite, malformed or out-of-range coordinates return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-7` | A missing or invalid weather code returns null while a valid temperature remains usable. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-8` | Provider errors, timeouts, invalid JSON, malformed location data or invalid temperature return 502 `provider_failure` without leaking upstream details. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
-| `aac-weather-api-9` | A country input matching multiple country codes returns 409 `ambiguous_location` without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-app-1` | The initial page has empty weather, editable manual inputs, a location action, English selected and Celsius selected, without automatic lookup or permission request. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-2` | A valid manual lookup resolves trimmed city and country and shows the returned place, temperature and localized weather state. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-3` | Empty country, short or empty city, or commas show input error without a lookup and permit correction. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-4` | A not-found location displays a localized error and preserves editable inputs. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-5` | Ambiguous location displays a localized refinement error without a weather request or silently selected candidate. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-6` | An explicit location action with granted coordinates requests weather and labels the result as the current location. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-7` | Denied geolocation displays a localized denial and permits a successful manual lookup. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-8` | Unsupported, unavailable or timed-out geolocation displays a localized error and leaves manual lookup usable. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-9` | Lookup displays loading, and a network, route or provider failure displays localized retryable feedback without a stale result. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-10` | An older lookup completing after a newer lookup cannot change the newer result, loading state or error. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-11` | Changing units updates a displayed value from unrounded Celsius to one decimal Fahrenheit and back without another weather request, and applies to subsequent results. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-12` | Switching language updates visible controls, feedback and weather state immediately and uses the selected language for later location searches. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-13` | Reload resets unit and language preferences to Celsius and English. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-14` | A missing or unknown weather code displays the localized unknown state alongside a valid temperature. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — implemented |
+| `aac-weather-app-15` | At narrow and desktop widths the top-right unit selector and other labeled controls remain keyboard-operable without horizontal scrolling, with feedback announced. | [Weather UI browser tests](../../../packages/end-to-end-tests/tests/weather-ui.spec.ts) — implemented |
+| `aac-weather-api-1` | Valid city, country name or ISO code and language return the single resolved location and send the documented geocoding parameters with the resolved country code. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-2` | An empty geocoding result returns 404 `location_not_found`. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-3` | Two geocoding results return 409 `ambiguous_location`, with no chosen location. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-4` | Invalid, unknown-country, missing, repeated or unsupported location parameters return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-5` | Valid boundary and interior coordinates return finite Celsius temperature and weather code from the documented current-weather request. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-6` | Missing, repeated, non-finite, malformed or out-of-range coordinates return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-7` | A missing or invalid weather code returns null while a valid temperature remains usable. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-8` | Provider errors, timeouts, invalid JSON, malformed location data or invalid temperature return 502 `provider_failure` without leaking upstream details. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |
+| `aac-weather-api-9` | A country input matching multiple country codes returns 409 `ambiguous_location` without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — implemented |

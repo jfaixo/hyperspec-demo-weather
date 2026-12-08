@@ -1,0 +1,10 @@
+node_modules/
+.stryker-tmp/
+packages/*/dist/
+packages/*/.astro/
+packages/*/coverage/
+packages/*/.stryker-tmp/
+packages/*/reports/mutation/
+packages/end-to-end-tests/playwright-report/
+packages/end-to-end-tests/test-results/
+/reports/quality/

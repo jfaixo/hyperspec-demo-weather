@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Testing and Feedback Loop
@@ -30,6 +30,6 @@ Targets are planned dedicated test functions following the traceability contract
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-quality-report-1` | Valid matching-revision coverage and mutation inputs produce HTML and JSON with component, overall, raw metric and mutant details. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — planned |
-| `aac-quality-report-2` | Missing, stale or incompatible measurement inputs make aggregation fail without reporting success. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — planned |
-| `aac-quality-report-3` | Survived, timed-out, no-coverage and documented equivalent mutants remain visible and reduce the killed-mutant score. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — planned |
+| `aac-quality-report-1` | Valid matching-revision coverage and mutation inputs produce HTML and JSON with component, overall, raw metric and mutant details. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — implemented |
+| `aac-quality-report-2` | Missing, stale or incompatible measurement inputs make aggregation fail without reporting success. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — implemented |
+| `aac-quality-report-3` | Survived, timed-out, no-coverage and documented equivalent mutants remain visible and reduce the killed-mutant score. | [Quality report unit tests](../../../packages/weather-app/tests/unit/quality-report.test.ts) — implemented |

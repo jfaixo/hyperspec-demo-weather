@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Business Domain Entities
@@ -21,4 +21,4 @@ The planned dedicated test follows the [testing contract](../technical/testing-a
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-weather-entities-1` | For both a resolved named location and an explicitly requested browser location, the result associates that location's display identity with its current temperature and localized weather state. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — planned |
+| `aac-weather-entities-1` | For both a resolved named location and an explicitly requested browser location, the result associates that location's display identity with its current temperature and localized weather state. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — implemented |

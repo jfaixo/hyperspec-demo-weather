@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Cross-Cutting Concerns

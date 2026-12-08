@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # End-to-End Test Component
@@ -19,9 +19,9 @@ Each row below is one dedicated Playwright test function and one AAC. Each funct
 
 | Criterion ID | Dedicated user journey | Target test / status |
 | --- | --- | --- |
-| `aac-weather-journey-1` | Enter a city and country, submit, and see the resolved place, current Celsius temperature and weather state. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
-| `aac-weather-journey-2` | Grant geolocation after choosing the location action and see current weather for the supplied coordinates. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
-| `aac-weather-journey-3` | Deny geolocation, see the error, enter a city and country, and see the manually located weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
-| `aac-weather-journey-4` | Obtain a weather result, select Fahrenheit using the top-right control, and see the converted temperature. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
-| `aac-weather-journey-5` | Select French, perform a manual search, and see French controls and weather-state text. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
-| `aac-weather-journey-6` | Submit an ambiguous city and country, see a localized ambiguity error, refine the input and obtain weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — planned |
+| `aac-weather-journey-1` | Enter a city and country, submit, and see the resolved place, current Celsius temperature and weather state. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-2` | Grant geolocation after choosing the location action and see current weather for the supplied coordinates. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-3` | Deny geolocation, see the error, enter a city and country, and see the manually located weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-4` | Obtain a weather result, select Fahrenheit using the top-right control, and see the converted temperature. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-5` | Select French, perform a manual search, and see French controls and weather-state text. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-6` | Submit an ambiguous city and country, see a localized ambiguity error, refine the input and obtain weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |

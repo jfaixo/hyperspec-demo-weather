@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Logical Architecture
@@ -25,8 +25,8 @@ The [technical architecture](./technical-architecture.md) details the app, brows
 
 ## Activable Acceptance Criteria
 
-Targets are planned dedicated test functions following the [testing contract](./testing-and-feedback-loop.md).
+Each target is a dedicated test function following the [testing contract](./testing-and-feedback-loop.md).
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-logical-boundary-1` | The application requests browser coordinates only after user action and uses the resulting coordinates for weather lookup. | [Architecture unit tests](../../../packages/weather-app/tests/unit/architecture.test.ts) — planned |
+| `aac-logical-boundary-1` | The application requests browser coordinates only after user action and uses the resulting coordinates for weather lookup. | [Architecture unit tests](../../../packages/weather-app/tests/unit/architecture.test.ts) — implemented |

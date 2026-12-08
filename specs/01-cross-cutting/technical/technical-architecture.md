@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Technical Architecture
@@ -28,8 +28,8 @@ The [weather app specification](../../02-components/weather-app/spec.md#applicat
 
 ## Activable Acceptance Criteria
 
-The planned dedicated test follows the [testing contract](./testing-and-feedback-loop.md) and links back to this criterion.
+The dedicated test follows the [testing contract](./testing-and-feedback-loop.md) and links back to this criterion.
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-technical-boundary-1` | Browser weather and location lookups use the app's same-origin routes rather than calling Open-Meteo directly. | [Architecture unit tests](../../../packages/weather-app/tests/unit/architecture.test.ts) — planned |
+| `aac-technical-boundary-1` | Browser weather and location lookups use the app's same-origin routes rather than calling Open-Meteo directly. | [Architecture unit tests](../../../packages/weather-app/tests/unit/architecture.test.ts) — implemented |

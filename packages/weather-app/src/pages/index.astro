@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Look up current weather by city or location." />
+    <title>Current Weather</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        color: #172554;
+        background: #eff6ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 0;
+      }
+
+      main {
+        width: min(100% - 2rem, 48rem);
+        min-width: 0;
+        margin: 2rem auto;
+        padding: clamp(1rem, 4vw, 2rem);
+        border: 1px solid #bfdbfe;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 1rem 2rem rgb(30 64 175 / 8%);
+      }
+
+      header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      .language-control {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+
+      .unit-control {
+        display: flex;
+        justify-self: end;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border: 1px solid #93c5fd;
+        border-radius: 0.75rem;
+        white-space: nowrap;
+      }
+
+      button,
+      select,
+      input {
+        min-height: 2.75rem;
+        max-width: 100%;
+        border: 1px solid #64748b;
+        border-radius: 0.5rem;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+      }
+
+      select,
+      input {
+        padding: 0.5rem 0.75rem;
+      }
+
+      button {
+        padding: 0.5rem 0.75rem;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #dbeafe;
+      }
+
+      button[aria-pressed="true"] {
+        border-color: #1d4ed8;
+        background: #1d4ed8;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      :focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        min-width: 0;
+      }
+
+      .field {
+        display: grid;
+        gap: 0.375rem;
+        min-width: 0;
+      }
+
+      .field label,
+      .language-control label {
+        font-weight: 650;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .actions button {
+        max-width: 100%;
+      }
+
+      .actions button {
+        border-color: #1d4ed8;
+        background: #1d4ed8;
+        color: #fff;
+      }
+
+      .actions button:hover {
+        background: #1e40af;
+      }
+
+      #feedback {
+        min-height: 1.5rem;
+        margin: 1.25rem 0 0;
+      }
+
+      #feedback[role="alert"] {
+        color: #b91c1c;
+        font-weight: 650;
+      }
+
+      #weather-result {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #bfdbfe;
+      }
+
+      #weather-result h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+      }
+
+      #temperature {
+        margin: 0;
+        font-size: clamp(2.5rem, 10vw, 4rem);
+        font-weight: 750;
+        line-height: 1.1;
+      }
+
+      #weather-state {
+        margin: 0.5rem 0 0;
+        font-size: 1.125rem;
+      }
+
+      @media (max-width: 24rem) {
+        main {
+          width: calc(100% - 1rem);
+          margin: 0.5rem auto;
+          padding: 1rem;
+        }
+
+        header {
+          gap: 0.5rem;
+        }
+
+        .language-control {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .unit-control button {
+          padding-inline: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1 id="page-title">Current Weather</h1>
+          <div class="language-control">
+            <label for="language" id="language-label">Language</label>
+            <select id="language" name="language" aria-label="Language">
+              <option value="en" selected>English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+        </div>
+        <div class="unit-control" role="group" aria-label="Temperature units" id="unit-control">
+          <button type="button" id="unit-celsius" aria-pressed="true">Celsius</button>
+          <button type="button" id="unit-fahrenheit" aria-pressed="false">Fahrenheit</button>
+        </div>
+      </header>
+
+      <form id="weather-form" novalidate>
+        <div class="field">
+          <label for="city" id="city-label">City</label>
+          <input id="city" name="city" autocomplete="address-level2" />
+        </div>
+        <div class="field">
+          <label for="country" id="country-label">Country</label>
+          <input id="country" name="country" autocomplete="country-name" />
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-button">Search weather</button>
+          <button type="button" id="location-button">Use my location</button>
+        </div>
+      </form>
+
+      <p id="feedback" aria-live="polite" aria-atomic="true"></p>
+      <section id="weather-result" aria-live="polite" aria-atomic="true" hidden>
+        <h2 id="place"></h2>
+        <p id="temperature"></p>
+        <p id="weather-state"></p>
+      </section>
+    </main>
+
+    <script>
+      import { mountWeatherPage } from '../application/weather-page.js';
+
+      mountWeatherPage();
+    </script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: DRAFT
+status: ALIGNED
 ---
 
 # Weather Glossary
@@ -24,4 +24,4 @@ The planned dedicated test follows the [testing contract](../technical/testing-a
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
-| `aac-weather-glossary-1` | When current and forecast or daily aggregate temperatures differ, the displayed temperature is derived from the provider's current `temperature_2m`. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — planned |
+| `aac-weather-glossary-1` | When current and forecast or daily aggregate temperatures differ, the displayed temperature is derived from the provider's current `temperature_2m`. | [Weather domain unit tests](../../../packages/weather-app/tests/unit/weather-domain.test.ts) — implemented |
