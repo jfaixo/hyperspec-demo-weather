@@ -7,7 +7,7 @@ status: DRAFT
 
 ## Context & Goal
 
-Give a weather user a single-page Astro experience for looking up current temperature and weather state by city and country or browser location. The [weather domain](../../01-cross-cutting/functional/spec.md) defines terminology and state labels; the [technical architecture](../../01-cross-cutting/technical/technical-architecture.md) defines API contracts.
+Give a weather user a single-page Astro experience for looking up current temperature and weather state by city and country or browser location. The [weather domain](../../01-cross-cutting/functional/spec.md) defines terminology and state labels; the [technical architecture](../../01-cross-cutting/technical/technical-architecture.md) defines system-level relationships, and the application API is specified below.
 
 ## Functional Requirements
 
@@ -26,13 +26,30 @@ Give a weather user a single-page Astro experience for looking up current temper
 - Provide an English/French language selector. Default to English. A change immediately updates all visible application labels, controls, errors, loading feedback and weather-state labels; future location requests use the selected language. Provider-supplied place names may remain in their returned language until a new lookup.
 - Unit and language selections last for the current page session only; a reload restores English and Celsius. No account or preference persistence is required.
 
+## Technical Design
+
+### Application API
+
+Both routes return JSON with `Content-Type: application/json`. Query parameters occur exactly once; reject missing, repeated, malformed or unsupported parameters with HTTP 400. Each error is `{ "error": { "code": "..." } }`; the client localizes codes rather than showing upstream messages. Never return credentials or upstream diagnostic bodies.
+
+| Route | Request | Success HTTP 200 | Other responses |
+| --- | --- | --- | --- |
+| `GET /api/locations` | `city` and `country`: trimmed nonempty text; city has at least two Unicode characters; neither contains a comma. Country is an ISO 3166-1 alpha-2 code or an English or French country name. `language`: `en` or `fr`. | `{ "location": { "name": string, "country": string, "latitude": number, "longitude": number } }` | 400 `invalid_request`; 404 `location_not_found`; 409 `ambiguous_location`; 502 `provider_failure` |
+| `GET /api/weather` | `latitude` and `longitude`: finite decimal numbers in ranges −90 to 90 and −180 to 180 inclusive. | `{ "temperatureCelsius": number, "weatherCode": integer or null }` | 400 `invalid_request`; 502 `provider_failure` |
+
+Resolve country input case- and diacritic-insensitively against a version-pinned ISO alpha-2 country list and English and French CLDR country names. Unknown country input is `invalid_request`; an input matching multiple country codes is `ambiguous_location`. Geocoding uses [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) `https://geocoding-api.open-meteo.com/v1/search` with `name` set to the city, `countryCode` to the resolved code, `language` to the selected language, and `count=2`. The provider applies case- and diacritic-insensitive city matching (two characters exact, longer names prefix matching); the explicit country code avoids its country/admin qualifier ambiguity. Zero results means not found; two results means ambiguous; exactly one valid result supplies coordinates and display names. A valid result has nonempty name and country, matching `country_code`, and finite in-range coordinates. Treat malformed results as provider failure rather than silently dropping candidates. With `count=2`, two candidates suffice to detect ambiguity. Missing `results` is the provider's empty-result form.
+
+Weather lookup uses [Open-Meteo weather](https://open-meteo.com/en/docs) `https://api.open-meteo.com/v1/forecast` with `latitude`, `longitude`, `current=temperature_2m,weather_code`, and `temperature_unit=celsius`. Validate the current temperature as finite; absent or invalid temperature is a provider failure. Preserve a valid integer weather code, or return null if it is missing or invalid; the domain mapping handles unknown integers. Provider non-success, timeout, network failure or invalid JSON is a 502, not a successful empty result. Apply a finite 10-second timeout per provider request. Provider limits, attribution, commercial licensing and availability remain subject to the provider's current terms; product use must confirm suitability.
+
+No persistent storage is required. Do not log precise coordinates or retain them beyond the active request and page session.
+
 ## UI / Visual Layout
 
 Keep the unit selector at the top-right at desktop and narrow viewport widths; place the language selector in the header without obscuring it. Place the city/country form and location action before the weather result and feedback. Keep all controls usable without horizontal scrolling. Provide visible labels, keyboard operation, an accessible name and active state for selectors, and announce loading, errors and results to assistive technology. Errors explain the action the user can take without exposing provider diagnostics.
 
 ## Activable Acceptance Criteria
 
-Each planned target is a separate dedicated test function in the linked future file, named with its ID converted to underscores. Tests link back to this specification and criterion as specified by the [testing contract](../../01-cross-cutting/technical/testing-and-feedback-loop.md). The [journey specification](../end-to-end-tests/spec.md) adds dedicated browser tests.
+Each planned target is a separate dedicated test function in the linked future file, named with its ID converted to underscores. Tests link back to this specification and criterion as specified by the [testing contract](../../01-cross-cutting/technical/testing-and-feedback-loop.md). API criterion tests stub provider calls. The [journey specification](../end-to-end-tests/spec.md) adds dedicated browser tests.
 
 | Criterion ID | Description | Target test / status |
 | --- | --- | --- |
@@ -51,3 +68,12 @@ Each planned target is a separate dedicated test function in the linked future f
 | `aac-weather-app-13` | Reload resets unit and language preferences to Celsius and English. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
 | `aac-weather-app-14` | A missing or unknown weather code displays the localized unknown state alongside a valid temperature. | [Weather app unit tests](../../../packages/weather-app/tests/unit/weather-app.test.ts) — planned |
 | `aac-weather-app-15` | At narrow and desktop widths the top-right unit selector and other labeled controls remain keyboard-operable without horizontal scrolling, with feedback announced. | [Weather UI browser tests](../../../packages/end-to-end-tests/tests/weather-ui.spec.ts) — planned |
+| `aac-weather-api-1` | Valid city, country name or ISO code and language return the single resolved location and send the documented geocoding parameters with the resolved country code. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-2` | An empty geocoding result returns 404 `location_not_found`. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-3` | Two geocoding results return 409 `ambiguous_location`, with no chosen location. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-4` | Invalid, unknown-country, missing, repeated or unsupported location parameters return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-5` | Valid boundary and interior coordinates return finite Celsius temperature and weather code from the documented current-weather request. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-6` | Missing, repeated, non-finite, malformed or out-of-range coordinates return 400 without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-7` | A missing or invalid weather code returns null while a valid temperature remains usable. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-8` | Provider errors, timeouts, invalid JSON, malformed location data or invalid temperature return 502 `provider_failure` without leaking upstream details. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |
+| `aac-weather-api-9` | A country input matching multiple country codes returns 409 `ambiguous_location` without calling the provider. | [API unit tests](../../../packages/weather-app/tests/unit/weather-api.test.ts) — planned |

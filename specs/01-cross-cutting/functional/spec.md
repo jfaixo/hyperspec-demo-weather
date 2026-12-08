@@ -7,13 +7,12 @@ status: DRAFT
 
 ## Context & Goal
 
-Define current weather terminology, weather-state interpretation, and the feature-to-journey map shared by the app and its tests.
+Define the shared weather domain, weather-state interpretation, and the feature-to-journey map shared by the app and its tests.
 
 ## Functional Requirements
 
-- A **location** is a point identified either by a city and country resolved to coordinates or by browser geolocation coordinates.
-- **Current temperature** is the provider's current `temperature_2m`, not a forecast or daily aggregate. **Weather state** is the localized meaning of the provider's current WMO weather code. Current values are modeled estimates, not necessarily observations.
-- **Ambiguity** means a named lookup returns more than one candidate. Do not silently choose a candidate.
+Use the [glossary](./glossary.md) for shared terminology and the [business domain entities](./domain-entities.md) for the relationships between weather concepts.
+
 - Features and their dedicated end-to-end journeys are: [manual lookup](../../02-components/end-to-end-tests/spec.md), [geolocation and denied-permission fallback](../../02-components/end-to-end-tests/spec.md), [unit selection](../../02-components/end-to-end-tests/spec.md), and [language selection](../../02-components/end-to-end-tests/spec.md).
 
 ### Weather states
