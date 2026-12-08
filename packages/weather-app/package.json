@@ -1,0 +1,24 @@
+{
+  "name": "@hyperspec-demo/weather-app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "pnpm --dir ../.. exec stryker run packages/weather-app/stryker.config.mjs",
+    "test:report": "node --experimental-strip-types scripts/quality.ts report"
+  },
+  "devDependencies": {
+    "@astrojs/node": "^11.1.15",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
