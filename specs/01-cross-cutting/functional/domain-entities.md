@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: ALIGNED
+status: DRAFT
 ---
 
 # Business Domain Entities
@@ -12,8 +12,9 @@ Describe the business concepts involved in a current-weather lookup, independent
 ## Functional Requirements
 
 - A **location** identifies the point for which weather is requested. A named lookup identifies it by city and country; browser geolocation supplies coordinates directly. See the [glossary](./glossary.md) for terminology.
+- A named lookup may produce a set of **candidate locations**. When there is more than one, each candidate remains unresolved until the user selects it; the candidate set is not itself a selected location or a weather result. The selected candidate's coordinates identify the location used for the subsequent weather request.
 - A **current weather result** associates one location with its current temperature and weather state. A named result displays the resolved city and country; a browser-location result uses the current-location label. The [weather-state rules](./spec.md#weather-states) define the localized state, including unknown codes.
-- An ambiguous named lookup has multiple candidates and does not produce a chosen location or weather result. The [weather app specification](../../02-components/weather-app/spec.md) defines the user-facing handling.
+- An ambiguous named lookup has multiple candidates and does not produce a selected location or weather result until the user chooses one. The [weather app specification](../../02-components/weather-app/spec.md) defines the candidate selector, refresh behavior and weather request after selection.
 
 ## Activable Acceptance Criteria
 
