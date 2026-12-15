@@ -1,6 +1,6 @@
 ---
 hyperspec-version: 0.3.1
-status: ALIGNED
+status: DRAFT
 ---
 
 # End-to-End Test Component
@@ -24,4 +24,4 @@ Each row below is one dedicated Playwright test function and one AAC. Each funct
 | `aac-weather-journey-3` | Deny geolocation, see the error, enter a city and country, and see the manually located weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
 | `aac-weather-journey-4` | Obtain a weather result, select Fahrenheit using the top-right control, and see the converted temperature. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
 | `aac-weather-journey-5` | Select French, perform a manual search, and see French controls and weather-state text. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
-| `aac-weather-journey-6` | Submit an ambiguous city and country, see a localized ambiguity error, refine the input and obtain weather. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
+| `aac-weather-journey-6` | Submit a city and country with multiple matches, choose the intended candidate from the localized drop-down, and see weather for the selected location. | [Weather journey tests](../../../packages/end-to-end-tests/tests/weather-journeys.spec.ts) — implemented |
