@@ -1,0 +1,19 @@
+{
+  "name": "@hyperspec-demo/end-to-end-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:unit": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage",
+    "test:mutation": "pnpm --dir ../.. exec stryker run packages/end-to-end-tests/stryker.config.mjs",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
